@@ -21,10 +21,7 @@ services:
         condition: on-failure
 
   backend:
-    image: blogify-backend
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    image: niranjan2005/blogify:backend-v1
     ports:
       - "5000:5000"
     environment:
@@ -49,12 +46,7 @@ services:
         order: start-first
 
   frontend:
-    image: blogify-frontend
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-      args:
-        VITE_API_URL: /
+    image: niranjan2005/blogify:frontend-v1
     ports:
       - "5173:80"
     depends_on:
